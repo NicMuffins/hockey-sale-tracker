@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-03",
   "metro": "Detroit / Windsor",
   "teams": [
     {
@@ -460,9 +460,9 @@
       ],
       "hist_label": "Historical Sales (UM Dispo)",
       "latest_news": {
-        "summary": "1 new find(s) - steelcase-jersey-stacking-chair-green ...",
-        "url": "https://dispo.umich.edu/steelcase-jersey-stacking-chair-green-pattern-fabric-black-mesh.html",
-        "detected_at": "2026-11-20",
+        "summary": "1 new find(s) - Bauer Vapor Flylite Hockey Stick, Left Hand, 70 Flex - Dispo Direct",
+        "url": "https://dispo.umich.edu/bauer-vapor-flylite-hockey-stick-left-handed-70-flex-162240-4-70-flylite-black.html",
+        "detected_at": "2026-12-03",
         "is_announcement": true,
         "source": "GitHub Actions Monitor"
       },
@@ -506,9 +506,9 @@
         "Michigan State Surplus hockey"
       ],
       "latest_news": {
-        "summary": "1 new find(s) - Products – tagged \"Category Report_Athletic Apparel\" – Page 18",
-        "url": "https://msusurplusstore.com/collections/all/category-report_athletic-apparel?page=18",
-        "detected_at": "2026-12-02",
+        "summary": "1 new find(s) - MSU Shirts",
+        "url": "https://msusurplusstore.com/collections/msu-t-shirts",
+        "detected_at": "2026-12-03",
         "is_announcement": true,
         "source": "GitHub Actions Monitor"
       },
