@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-10",
   "metro": "Detroit / Windsor",
   "teams": [
     {
@@ -460,9 +460,9 @@
       ],
       "hist_label": "Historical Sales (UM Dispo)",
       "latest_news": {
-        "summary": "1 new find(s) - Bauer Vapor Flylite Hockey Stick, Left Hand, 70 Flex - Dispo Direct",
-        "url": "https://dispo.umich.edu/bauer-vapor-flylite-hockey-stick-left-handed-70-flex-162240-4-70-flylite-black.html",
-        "detected_at": "2026-12-03",
+        "summary": "1 new find(s) - Bauer Vapor FlyLite Hockey Stick, Left Hand, 70 Flex, Proto R2",
+        "url": "https://dispo.umich.edu/bauer-vapor-flylite-hockey-stick-left-handed-70-flex-13632-2a-0004-70-proto2-blue.html",
+        "detected_at": "2026-12-10",
         "is_announcement": true,
         "source": "GitHub Actions Monitor"
       },
@@ -506,9 +506,9 @@
         "Michigan State Surplus hockey"
       ],
       "latest_news": {
-        "summary": "1 new find(s) - Athletic Apparel – Page 9 – MSU Surplus Store",
-        "url": "https://msusurplusstore.com/collections/athletic-apparel?page=9",
-        "detected_at": "2026-12-09",
+        "summary": "1 new find(s) - MSU Collectibles – Page 12 – MSU Surplus Store",
+        "url": "https://msusurplusstore.com/collections/msu-collectibles?page=12",
+        "detected_at": "2026-12-10",
         "is_announcement": true,
         "source": "GitHub Actions Monitor"
       },
