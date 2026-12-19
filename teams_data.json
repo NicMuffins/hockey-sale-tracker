@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-19",
   "metro": "Detroit / Windsor",
   "teams": [
     {
@@ -506,9 +506,9 @@
         "Michigan State Surplus hockey"
       ],
       "latest_news": {
-        "summary": "1 new find(s) - Sporting Goods – Page 11 – MSU Surplus Store",
-        "url": "https://msusurplusstore.com/collections/sporting-goods?page=11",
-        "detected_at": "2026-12-17",
+        "summary": "1 new find(s) - Products – Page 268 – MSU Surplus Store",
+        "url": "https://msusurplusstore.com/collections/all?page=268&phcursor=eyJhbGciOiJIUzI1NiJ9.eyJzayI6InRpdGxlIiwic3YiOiJMb3Qgb2YgNSBNaWNoaWdhbiBGb2xrIEZlc3RpdmFsIEhhbmRiaWxscyAyMDA4LTIwMTIiLCJkIjoiYiIsInVpZCI6NzYzMjI1MTc0ODQwMCwibCI6MTIsIm8iOjB9.H3oQ9sOizfglokjIWQ7XBWP7PFUux0kXQce2Ze7Wydk",
+        "detected_at": "2026-12-19",
         "is_announcement": true,
         "source": "GitHub Actions Monitor"
       },
