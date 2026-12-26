@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-26",
   "metro": "Detroit / Windsor",
   "teams": [
     {
@@ -506,9 +506,9 @@
         "Michigan State Surplus hockey"
       ],
       "latest_news": {
-        "summary": "1 new find(s) - Products – Page 268 – MSU Surplus Store",
-        "url": "https://msusurplusstore.com/collections/all?page=268&phcursor=eyJhbGciOiJIUzI1NiJ9.eyJzayI6InRpdGxlIiwic3YiOiJMb3Qgb2YgNSBNaWNoaWdhbiBGb2xrIEZlc3RpdmFsIEhhbmRiaWxscyAyMDA4LTIwMTIiLCJkIjoiYiIsInVpZCI6NzYzMjI1MTc0ODQwMCwibCI6MTIsIm8iOjB9.H3oQ9sOizfglokjIWQ7XBWP7PFUux0kXQce2Ze7Wydk",
-        "detected_at": "2026-12-19",
+        "summary": "1 new find(s) - AJ Hodges #10 MSU Ice Hockey Acrylic Wall Hanging – MSU Surplus Store",
+        "url": "https://msusurplusstore.com/products/aj-hodges-10-msu-ice-hockey-acrylic-wall-hanging",
+        "detected_at": "2026-12-26",
         "is_announcement": true,
         "source": "GitHub Actions Monitor"
       },
