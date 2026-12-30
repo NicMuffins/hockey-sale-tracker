@@ -344,7 +344,7 @@ function render(data) {
     { key: 'active',   label: '🟢 Active — Sale Window Open Now' },
     { key: 'upcoming', label: '🟡 Upcoming — Window Opens Within 30 Days' },
     { key: 'waiting',  label: '⏳ Waiting — Window Later This Year' },
-    { key: 'past',     label: 'Past — Window Closed for 2026' },
+    { key: 'past',     label: `Past — Window Closed for ${new Date().getFullYear()}` },
   ];
 
   let html = '';

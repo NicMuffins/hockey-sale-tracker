@@ -146,8 +146,31 @@ SKIP_DOMAINS = [
     '.org.uk',
 ]
 SURPLUS_DOMAINS  = ['dispo.umich.edu', 'msusurplusstore.com']
-SURPLUS_KEYWORDS = ['hockey', 'skate', 'stick', 'helmet', 'jersey',
-                    'pants', 'glove', 'puck', 'ice']
+# Teams whose searches target a surplus store. Anything found for them on another
+# site must be about hockey AND name the school.
+SURPLUS_TEAMS    = {
+    'michigan':       re.compile(r'\b(?:university of michigan|umich\w*|wolverines?)\b', re.I),
+    'michigan-state': re.compile(r'\b(?:michigan state|msu|spartans?)\b', re.I),
+}
+# Surplus sites sell everything, so look for actual hockey gear: a hockey word
+# followed closely by a gear word ("Hockey Jersey", "Bauer Vapor Hockey Skates").
+# Whole words only: a plain "ice" check also matches "price".
+HOCKEY_GEAR_RE = re.compile(
+    r'(?<!field )\b(?:hockey|goalie|bauer|ccm)\b(?:\s+[\w/"+()]+){0,4}?\s+\(?'
+    r'(?:jerseys?|sticks?|skates?|helmets?|gloves?|pants?|shells?|socks?|bags?|'
+    r'cages?|masks?|tape|laces|pucks?|pads?|girdles?|blades?|gear|equipment)\b',
+    re.IGNORECASE,
+)
+
+
+def has_hockey_gear(text: str) -> bool:
+    return bool(HOCKEY_GEAR_RE.search(re.sub(r'[-_]+', ' ', text)))
+
+
+def with_current_year(query: str) -> str:
+    """Drop any year already in the query and add the current one."""
+    query = re.sub(r'\s*\b20\d\d\b', '', query).strip()
+    return f'{query} {date.today().year}'
 
 
 NON_SALE_EVENTS = [
@@ -176,7 +199,7 @@ def _content_year(result: dict) -> int | None:
     return None
 
 
-def is_find(result: dict) -> bool:
+def is_find(result: dict, team_id: str = '') -> bool:
     url      = result.get('url', '').lower()
     title    = result.get('title', '').lower()
     combined = (title + ' ' + result.get('content', '')).lower()
@@ -213,9 +236,15 @@ def is_find(result: dict) -> bool:
     #    (avoids "2025-26 season" false positives in body text)
     if any(str(yr) in title for yr in prior_years) and str(current_year) not in title:
         return False
-    # Surplus sites: any hockey-relevant item counts
+    # Surplus sites: must list actual hockey gear
     if any(d in url for d in SURPLUS_DOMAINS):
-        return any(kw in combined for kw in SURPLUS_KEYWORDS)
+        return (has_hockey_gear(result.get('title', ''))
+                or has_hockey_gear(result.get('content', '')))
+    # Other sites turned up by a surplus team's search
+    if team_id in SURPLUS_TEAMS:
+        if not re.search(r'(?<!field )\bhockey\b', combined) \
+                or not SURPLUS_TEAMS[team_id].search(combined):
+            return False
     # General: must contain a sale keyword
     return any(kw in combined for kw in SALE_KEYWORDS)
 
@@ -346,7 +375,7 @@ def main():
 
     def record(team_id: str, team_name: str, team_league: str, result: dict):
         url = result.get('url', '')
-        if not url or url in seen_urls or not is_find(result):
+        if not url or url in seen_urls or not is_find(result, team_id):
             return
         seen_urls.add(url)
         finds_by_team.setdefault(team_id, []).append({
@@ -360,9 +389,7 @@ def main():
 
     # Per-team searches
     for team in to_search:
-        q = team['search_query']
-        if '2026' not in q:
-            q += ' 2026'
+        q = with_current_year(team['search_query'])
         print(f'  [{team["id"]}] {q}')
         try:
             for r in tavily_search(q):
@@ -371,7 +398,7 @@ def main():
             print(f'  x  search error: {e}')
 
         # Social search — X/Twitter + Facebook
-        social_q = f'"{team["name"]}" sale 2026'
+        social_q = with_current_year(f'"{team["name"]}" sale')
         print(f'  [{team["id"]}:social] {social_q}')
         try:
             for r in tavily_search_social(social_q):
