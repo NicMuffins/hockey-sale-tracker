@@ -167,6 +167,32 @@ def has_hockey_gear(text: str) -> bool:
     return bool(HOCKEY_GEAR_RE.search(re.sub(r'[-_]+', ' ', text)))
 
 
+# Sports2K forum: only threads about a sale by a local team.
+SPORTS2K_ID = 'sports2k-pro-equipment-sales'
+LOCAL_RE = re.compile(
+    r'\b(?:detroit|red wings|toledo|walleye|windsor|spitfires|spits|saginaw|flint|'
+    r'firebirds|sarnia|ntdp|plymouth|ann arbor|michigan|wolverines|spartans|'
+    r'kalamazoo|k-wings|bowling green|falcons|grand rapids|griffins|'
+    r'london knights|cleveland|monsters)\b', re.IGNORECASE)
+
+
+def is_local_forum_sale(result: dict) -> bool:
+    """Title looks like 'Thread name - [Page N -] Section - Pro Stock Hockey - Sports2k.com'."""
+    title  = result.get('title', '')
+    thread = title.split(' - ')[0]
+    if 'sports2k.com' not in result.get('url', '').lower() or not LOCAL_RE.search(thread):
+        return False
+    # Members selling their own gear
+    if re.search(r' - (?:for sale|gear wanted)\b', title, re.IGNORECASE):
+        return False
+    if not (re.search(r'\bsales?\b', thread, re.IGNORECASE)
+            or 'pro equipment sales' in title.lower()):
+        return False
+    # Old threads: if post dates are visible, one must be from this year
+    years = {int(y) for y in _DATE_RE.findall(result.get('content', ''))}
+    return not years or date.today().year in years
+
+
 def with_current_year(query: str) -> str:
     """Drop any year already in the query and add the current one."""
     query = re.sub(r'\s*\b20\d\d\b', '', query).strip()
@@ -212,6 +238,9 @@ def is_find(result: dict, team_id: str = '') -> bool:
     # Skip non-equipment-sale events (book signings, autograph sessions, etc.)
     if any(e in combined for e in NON_SALE_EVENTS):
         return False
+    # Sports2K has its own rule (and its own date check)
+    if team_id == SPORTS2K_ID:
+        return is_local_forum_sale(result)
     # Date staleness checks
     current_year = date.today().year
     prior_years  = [current_year - i for i in range(1, 5)]
