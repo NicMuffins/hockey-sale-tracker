@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30",
+  "last_updated": "2027-01-01",
   "metro": "Detroit / Windsor",
   "teams": [
     {
@@ -505,7 +505,13 @@
         "MSU Surplus Store Spartan hockey gear",
         "Michigan State Surplus hockey"
       ],
-      "latest_news": null,
+      "latest_news": {
+        "summary": "1 new find(s) - Jersey Ninja Mountain Dew \"Baja Blast\" Hockey Jersey Men's Size XL – MSU Surplus Store",
+        "url": "https://msusurplusstore.com/products/jersey-ninja-mountain-dew-baja-blast-hockey-jersey",
+        "detected_at": "2027-01-01",
+        "is_announcement": true,
+        "source": "GitHub Actions Monitor"
+      },
       "watch_links": [
         {
           "label": "Sporting Goods",
